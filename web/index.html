@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMC HUD</title>
+<link rel="stylesheet" href="/web/estilos.css">
+</head>
+<body>
+<header>
+  <h1>CMC HUD</h1>
+  <span class="chip" id="chipBridge">cmc_bridge …</span>
+  <span class="espacio"></span>
+  <span class="chip" id="chipEstado">en reposo</span>
+</header>
+<div id="marco">
+  <nav id="menu" aria-label="Pruebas"></nav>
+  <main id="principal">
+    <aside class="tarjeta" id="panelAjustes">
+      <div class="encabezado">
+        <h2 id="titulo"></h2>
+        <p class="nota" id="descripcion"></p>
+      </div>
+      <div class="fila2">
+        <div><label for="cargar">Cargar</label><select id="cargar"></select></div>
+        <div><label for="rele">Nombre</label><input type="text" id="rele" maxlength="60"></div>
+      </div>
+      <div id="formulario"></div>
+      <div id="errorForm" class="error" hidden></div>
+      <div class="acciones" id="acciones"></div>
+      <p class="nota" id="notaGuardar"></p>
+    </aside>
+    <section class="columna">
+      <div class="tarjeta" id="cartel"></div>
+      <div class="tarjeta" id="tarjetaVivo" hidden>
+        <h2>Estado de la valija</h2>
+        <div id="vivo"></div>
+      </div>
+      <div class="tarjeta">
+        <h2 id="tituloFigura">Figura</h2>
+        <div class="graf"><svg id="graf" viewBox="0 0 760 360" role="img"></svg><div id="globo" role="tooltip"></div></div>
+        <div class="leyenda" id="leyenda"></div>
+        <div class="controles" id="controlesFig" hidden>
+          <div><label for="escalaV">Escala de tensiones (V a fondo)</label>
+            <input type="number" id="escalaV" min="0" step="any" list="listaEscalaV" placeholder="automática"></div>
+          <div><label for="escalaI">Escala de corrientes (A a fondo)</label>
+            <input type="number" id="escalaI" min="0" step="any" list="listaEscalaI" placeholder="automática"></div>
+          <button type="button" id="escalaAuto">Escala automática</button>
+          <datalist id="listaEscalaV"></datalist><datalist id="listaEscalaI"></datalist>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h2>Resultados</h2>
+        <p class="nota" id="notaRes"></p>
+        <div class="tabla"><table id="tabla" hidden>
+          <thead><tr><th>Grupo</th><th>Paso</th><th>Esperado</th><th>Medido</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Pruebas anteriores</h2>
+        <div id="historial"><p class="nota">Sin pruebas guardadas.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <h2 id="dlgTitulo">Inyectar con la valija real</h2>
+  <div id="dlgTexto"></div>
+  <div class="acciones">
+    <button class="real" id="dlgOk">Inyectar</button>
+    <button id="dlgNo">Cancelar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgAlto" class="alto" role="alertdialog" aria-labelledby="altoTitulo">
+  <h2 id="altoTitulo">La prueba se detuvo</h2>
+  <div id="altoTexto"></div>
+  <div class="acciones"><button id="altoOk" class="primario">Entendido</button></div>
+</dialog>
+
+<script>window.TOKEN = "__TOKEN__";</script>
+<script src="/web/figuras.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

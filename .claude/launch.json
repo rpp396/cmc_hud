@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cmc_hud",
+      "runtimeExecutable": "D:\\Python programs\\cmc_bridge\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["interfaz.py", "--puerto", "8775"],
+      "port": 8775
+    }
+  ]
+}
